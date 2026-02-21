@@ -1,0 +1,131 @@
+/* Form Container */
+.form-container {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #e0e0e0;
+}
+
+.form-container h2 {
+  font-size: 2rem;
+  margin-bottom: 32px;
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1a1a1a;
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.form-container button[type="submit"] {
+  padding: 12px 24px;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.2s;
+  align-self: flex-start;
+}
+
+.form-container button:hover:not(:disabled) {
+  background: #333;
+}
+
+.form-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Profile Page */
+.profile-page .profile-container {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #e0e0e0;
+}
+
+.profile-page h2 {
+  font-size: 2rem;
+  margin-bottom: 32px;
+}
+
+.user-info {
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 4px;
+  margin-bottom: 32px;
+}
+
+.user-info p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  border-left: 4px solid;
+}
+
+.message.success {
+  background: #efe;
+  color: #3c3;
+  border-left-color: #3c3;
+}
+
+.message.error {
+  background: #fee;
+  color: #c33;
+  border-left-color: #c33;
+}
+
+@media (max-width: 600px) {
+  .form-container,
+  .profile-page .profile-container {
+    padding: 24px;
+  }
+}
