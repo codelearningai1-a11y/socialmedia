@@ -1,5 +1,7 @@
 const Post = require('../models/Post');
 const Community = require('../models/Community');
+const { createNotification } = require('./notificationController');
+const { broadcastToCommunity } = require('../config/socket');
 
 exports.createPost = async (req, res) => {
   try {
@@ -27,6 +29,10 @@ exports.createPost = async (req, res) => {
 
     await post.save();
     await post.populate('author', 'username displayName avatar');
+
+    // Broadcast new post to community members via Socket.IO
+    const io = req.app.get('io');
+    broadcastToCommunity(io, communityId, 'new_post', post);
 
     res.status(201).json({
       message: 'Post created',
@@ -149,6 +155,16 @@ exports.likePost = async (req, res) => {
 
     post.likes.push(req.userId);
     await post.save();
+
+    // Notify post author of the like
+    const io = req.app.get('io');
+    await createNotification(io, {
+      recipient: post.author,
+      sender: req.userId,
+      type: 'like_post',
+      post: post._id,
+      message: 'liked your post',
+    });
 
     res.json({ message: 'Post liked', likes: post.likes.length });
   } catch (error) {

@@ -1,5 +1,6 @@
 const Comment = require('../models/Comment');
 const Post = require('../models/Post');
+const { createNotification } = require('./notificationController');
 
 exports.createComment = async (req, res) => {
   try {
@@ -27,10 +28,31 @@ exports.createComment = async (req, res) => {
     post.comments.push(comment._id);
     await post.save();
 
+    // Notify post author of the comment
+    const io = req.app.get('io');
+    await createNotification(io, {
+      recipient: post.author,
+      sender: req.userId,
+      type: 'comment',
+      post: postId,
+      comment: comment._id,
+      message: 'commented on your post',
+    });
+
     if (parentCommentId) {
       const parentComment = await Comment.findById(parentCommentId);
       parentComment.replies.push(comment._id);
       await parentComment.save();
+
+      // Notify parent comment author of the reply
+      await createNotification(io, {
+        recipient: parentComment.author,
+        sender: req.userId,
+        type: 'reply',
+        post: postId,
+        comment: comment._id,
+        message: 'replied to your comment',
+      });
     }
 
     res.status(201).json({

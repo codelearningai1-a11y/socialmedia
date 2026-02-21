@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import CommunityDetail from './pages/CommunityDetail'
 import CreateCommunity from './pages/CreateCommunity'
 import Profile from './pages/Profile'
+import Notifications from './pages/Notifications'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/create-community" element={<CreateCommunity />} />
         <Route path="/community/:slug" element={<CommunityDetail />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/notifications" element={<Notifications />} />
       </Routes>
     </Router>
   )

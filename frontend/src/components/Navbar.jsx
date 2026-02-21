@@ -1,9 +1,26 @@
 import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
 import useAuthStore from '../store/authStore'
+import useNotificationStore from '../store/notificationStore'
+import { connectSocket, disconnectSocket } from '../services/socket'
 import '../styles/navbar.css'
 
 function Navbar() {
   const { user, logout } = useAuthStore()
+  const { unreadCount, listenForNotifications } = useNotificationStore()
+
+  useEffect(() => {
+    if (user) {
+      connectSocket(user.id)
+      listenForNotifications()
+    }
+    return () => disconnectSocket()
+  }, [user])
+
+  const handleLogout = () => {
+    disconnectSocket()
+    logout()
+  }
 
   return (
     <nav className="navbar">
@@ -18,8 +35,11 @@ function Navbar() {
           {user ? (
             <>
               <Link to="/create-community" className="nav-link">+ Create</Link>
+              <Link to="/notifications" className="nav-link nav-notif">
+                🔔{unreadCount > 0 && <span className="badge">{unreadCount}</span>}
+              </Link>
               <Link to="/profile" className="nav-link">{user.username}</Link>
-              <button onClick={logout} className="nav-btn logout-btn">
+              <button onClick={handleLogout} className="nav-btn logout-btn">
                 Logout
               </button>
             </>
